@@ -20,10 +20,6 @@ export async function createBlurPlaceholder(imagePath: string) {
     const img = sharp(buffer);
     const { width, height } = await img.metadata();
 
-    if (width == null || height == null) {
-      return;
-    }
-
     const aspectRatio = width / height;
     const blurWidth = 8;
     const blurHeight = Math.round(blurWidth / aspectRatio);
