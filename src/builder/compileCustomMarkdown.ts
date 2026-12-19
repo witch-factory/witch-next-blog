@@ -17,6 +17,7 @@ import { EXIT, visit } from 'unist-util-visit';
 import prisma from '@/bin/prisma-highlight';
 import { Locale } from '@/constants/i18n';
 import remarkHeadingTree from '@/plugins/remark-heading-tree';
+import remarkImageCaption from '@/plugins/remark-image-caption';
 import remarkImagePath from '@/plugins/remark-image-path';
 import { TocEntry } from '@/types/components';
 
@@ -36,7 +37,7 @@ type Document = {
 };
 
 type DocumentKind = Locale | 'translation';
-const MARKDOWN_PIPELINE_VERSION = '2026-04-11-static-asset-path-v1';
+const MARKDOWN_PIPELINE_VERSION = '2026-12-19-image-caption-v3';
 
 function addMetaToVFile(_meta: Meta) {
   return (): Transformer => (_, vFile) => {
@@ -65,6 +66,7 @@ async function compile(document: Document, kind: DocumentKind = 'ko') {
     .use(addMetaToVFile(document._meta))
     .use(captureFirstImageUrl)
     .use(remarkImagePath, kind)
+    .use(remarkImageCaption)
     .use(remarkHeadingTree)
     .use(remarkRehype)
     .use(rehypeKatex)

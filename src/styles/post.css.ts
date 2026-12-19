@@ -100,6 +100,21 @@ globalStyle(`${content} img`, {
   padding: '1rem 0',
 });
 
+globalStyle(`${content} figure`, {
+  margin: '0.75rem 0 1.25rem',
+});
+
+globalStyle(`${content} figure img`, {
+  paddingBottom: '0.5rem',
+});
+
+globalStyle(`${content} figcaption`, {
+  color: themeColor.infoTextColor,
+  fontSize: '0.875rem',
+  lineHeight: 1.5,
+  textAlign: 'center',
+});
+
 globalStyle(`${content} blockquote`, {
   borderLeft: `2px solid ${themeColor.borderColor}`,
   paddingLeft: '1rem',
